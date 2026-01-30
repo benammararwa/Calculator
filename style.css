@@ -1,0 +1,75 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.container {
+    padding: 40px;
+    border: solid 2px rgb(85, 70, 88);
+    align-items: center;
+    background-color: white;
+}
+
+.screen {
+    width: 100%;
+    height: 80px;
+    border: 2px solid rgb(85, 70, 88);
+    border-radius: 5px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    background-color: white;
+    /*box-shadow: rgba(85, 70, 88, 0.24) 0px 3px 8px;*/
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    margin: 8px;
+    transition: 0.3s ease;
+    font-size: 26px;
+    border-color: rgb(85, 70, 88);
+    box-shadow: rgba(85, 70, 88, 0.24) 0px 3px 8px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+.digitButton, .pointButton {
+    background-color: white;
+}
+
+.opButton, .additionalButton {
+    background-color: rgb(240, 202, 247);
+}
+
+.equalButton {
+    background-color: rgb(191, 118, 205);
+}
+
+.result {
+    font-family: 'Courier New', Courier, monospace;
+    color: rgb(85, 70, 88);
+    font-size: 36px;
+    font-weight: 500;
+    margin-right: 16px;
+}
