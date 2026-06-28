@@ -27,10 +27,10 @@ function operate(a, b, op) {
         case "-":
             return substract(a, b);
             break;
-        case "*":
+        case "×":
             return multiply(a, b);
             break;
-        case "/":
+        case "÷":
             return divide(a, b);
             break;
     }
@@ -43,11 +43,12 @@ let b = "";
 let op = "";
 
 
-let display = document.querySelector(".result");
+let display = document.querySelector(".result"); /*value on the screen*/
 let digits = document.querySelectorAll(".digitButton");
 
 let operations = document.querySelectorAll(".opButton");
 let equal = document.querySelector(".equalButton")
+let point = document.querySelector(".pointButton");
 
 
 /*FUNCTIONS */
@@ -59,25 +60,53 @@ function update(x) {
         display.textContent = a;
     } else {
         b = b.concat(d);
-        display.textContent = b;
+        display.textContent = a+op+b;
     }
 }
-
-
-
 
 
 digits.forEach((x) => {
     x.addEventListener("click", () => update(x));
 })
 
+point.addEventListener("click", () => update(point));
+
 operations.forEach((x) => {
-    x.addEventListener("click", () => op = x.textContent);
-})
+    
+    x.addEventListener("click", () => {
+        if (op == "") {
+            if (x.textContent == "-") {
+                if (a == "") {
+                    a = "-";
+                    display.textContent = a;
+                }
+            } else {
+                op = x.textContent;
+                display.textContent = display.textContent+op;
+            }
+        } else {
+            if (b == "") {
+                if (x.textContent == "-" && op != "+") {
+                    b = "-";
+                    display.textContent = a+op+b;
+                } else {
+                    op = x.textContent;
+                    display.textContent = a+op;
+                }
+            }
+            else {
+                a = operate(parseFloat(a), parseFloat(b), op);
+                op = x.textContent;
+                display.textContent = a+op;
+                b = "";
+            }
+        }
+    });
+});
 
 equal.addEventListener("click", () => {
     if (op != "") {
-        a = operate(parseInt(a, 10), parseInt(b, 10), op);
+        a = operate(parseFloat(a), parseFloat(b), op);
         display.textContent = a;
         b = "";
         op = "";
@@ -86,4 +115,37 @@ equal.addEventListener("click", () => {
 });
 
 
+/* Clear Button */
 
+let clear = document.querySelector(".AC");
+
+clear.addEventListener("click", () => {
+    a = "";
+    b = "";
+    op = "";
+    display.textContent = "0";
+});
+
+/* Delete Button */
+
+let deleteBtn = document.querySelector(".DEL");
+
+deleteBtn.addEventListener("click", () => {
+    if (op == "") {
+        if (a.length <= 1) {
+            a = "";
+            display.textContent = "0";
+        } else {
+            a = a.substring(0, a.length - 1);
+            display.textContent = a;
+        }
+    } else {
+        if (b == "") {
+            op = "";
+            display.textContent = a;
+        } else {
+            b = b.substring(0, b.length - 1);
+            display.textContent = a+op+b;
+        }
+    }
+});
