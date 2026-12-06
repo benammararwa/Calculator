@@ -42,6 +42,8 @@ let a = "";
 let b = "";
 let op = "";
 
+let answer = 0;
+
 
 let display = document.querySelector(".result"); /*value on the screen*/
 let digits = document.querySelectorAll(".digitButton");
@@ -75,11 +77,9 @@ operations.forEach((x) => {
     
     x.addEventListener("click", () => {
         if (op == "") {
-            if (x.textContent == "-") {
-                if (a == "") {
-                    a = "-";
-                    display.textContent = a;
-                }
+            if (x.textContent == "-" && a == "") {
+                a = "-";
+                display.textContent = a;
             } else {
                 op = x.textContent;
                 display.textContent = display.textContent+op;
@@ -96,6 +96,7 @@ operations.forEach((x) => {
             }
             else {
                 a = operate(parseFloat(a), parseFloat(b), op);
+                answer = a;
                 op = x.textContent;
                 display.textContent = a+op;
                 b = "";
@@ -107,6 +108,7 @@ operations.forEach((x) => {
 equal.addEventListener("click", () => {
     if (op != "") {
         a = operate(parseFloat(a), parseFloat(b), op);
+        answer = a;
         display.textContent = a;
         b = "";
         op = "";
@@ -148,4 +150,16 @@ deleteBtn.addEventListener("click", () => {
             display.textContent = a+op+b;
         }
     }
+});
+
+
+/* Answer Button */
+
+let ans = document.querySelector(".ans");
+
+ans.addEventListener("click", () => {
+    display.textContent = answer;
+    a = answer;
+    b = "";
+    op = "";
 });
